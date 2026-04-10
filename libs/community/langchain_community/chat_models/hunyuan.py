@@ -17,6 +17,7 @@ from langchain_core.messages import (
     HumanMessage,
     HumanMessageChunk,
     SystemMessage,
+    ToolMessage,
 )
 from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult
 from langchain_core.utils import (
@@ -40,6 +41,8 @@ def _convert_message_to_dict(message: BaseMessage) -> dict:
         message_dict = {"Role": "user", "Content": message.content}
     elif isinstance(message, AIMessage):
         message_dict = {"Role": "assistant", "Content": message.content}
+    elif isinstance(message, ToolMessage):
+        message_dict = {"Role": "tool","Content": message.content,"ToolCallId": message.tool_call_id}
     else:
         raise TypeError(f"Got unknown type {message}")
 
